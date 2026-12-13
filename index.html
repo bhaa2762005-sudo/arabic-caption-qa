@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="أداة محلية لفحص توقيت الترجمة العربية ومعاينة اتجاهها.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>فاحص الكابشن العربي</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="caption-qa.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div class="eyebrow">أداة مراجعة الترجمة النصية</div>
+    <h1>فاحص الكابشن العربي</h1>
+    <p>افحص التوقيت وشوف كيف بتظهر الأرقام وعلامات الترقيم مع النص العربي.</p>
+  </header>
+  <section class="input-panel" aria-label="مصدر الكابشن">
+    <div class="toolbar">
+      <input type="file" id="file" accept=".srt,.vtt" class="visually-hidden">
+      <label class="button primary" for="file">افتح ملف <bdi>SRT / VTT</bdi></label>
+      <button type="button" id="demo">جرّب المثال</button>
+      <span class="local">بدون رفع الملف</span>
+    </div>
+    <details id="paste-panel">
+      <summary>أو الصق الكابشن</summary>
+      <label for="paste" class="visually-hidden">محتوى ملف الكابشن</label>
+      <textarea id="paste" rows="5" dir="auto" spellcheck="false" placeholder="الصق النص من ملف الترجمة"></textarea>
+      <div class="toolbar">
+        <button type="button" id="check">افحص النص</button>
+        <label for="format">الصيغة</label>
+        <select id="format">
+          <option value="auto">تلقائي</option>
+          <option value="srt">SRT</option>
+          <option value="vtt">WebVTT</option>
+        </select>
+      </div>
+    </details>
+    <p id="status" class="small" role="status"></p>
+  </section>
+  <div class="columns">
+    <section class="panel preview" aria-labelledby="preview-title">
+      <div class="section-title"><h2 id="preview-title">المعاينة</h2>
+        <label class="small direction" for="direction">الاتجاه
+          <select id="direction"><option value="rtl">يمين لليسار</option><option value="auto">تلقائي</option><option value="ltr">يسار لليمين</option></select>
+        </label>
+      </div>
+      <div class="screen" id="screen"><span id="active" class="screen-label"></span><div id="captions" lang="ar"></div></div>
+      <div class="transport">
+        <button type="button" id="play">تشغيل</button>
+        <label class="visually-hidden" for="seek">موضع المعاينة بالمللي ثانية</label>
+        <input id="seek" type="range" min="0" max="1" step="1" value="0" dir="ltr">
+        <output id="clock" for="seek" dir="ltr">00:00:00.000</output>
+      </div>
+      <p class="small note">معاينة نص فقط. الخط والموقع والشكل النهائي ممكن يختلفوا حسب مشغّل الفيديو.</p>
+    </section>
+    <section class="panel audit" aria-labelledby="audit-title">
+      <div class="section-title"><h2 id="audit-title">نتيجة الفحص</h2></div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <ul class="issues" id="issues"></ul>
+      <p id="no-issues" class="small" hidden></p>
+    </section>
+  </div>
+  <section class="panel cue-panel" aria-labelledby="cue-title">
+    <div class="section-title"><h2 id="cue-title">مقاطع الكابشن</h2></div>
+    <p class="small note">اضغط على أي مقطع صالح للانتقال إلى بدايته.</p>
+    <ol id="cue-list" class="cue-list"></ol>
+    <button id="show-more" type="button" hidden>عرض المزيد</button>
+  </section>
+</main>
+</body>
+</html>
